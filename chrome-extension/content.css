@@ -1,0 +1,125 @@
+/* Dots and the top blob drawn on claude.ai. The panel has its own styles in content.js. */
+.csr-blob {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  width: 10px;
+  height: 10px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #8b7cf6;
+  box-shadow: 0 0 0 2px rgba(139, 124, 246, 0.28);
+  cursor: pointer;
+  z-index: 20;
+  transition: transform 0.12s ease;
+  /* claude.ai hides buttons inside sidebar rows until hover; keep the dot visible. */
+  opacity: 1 !important;
+  pointer-events: auto !important;
+}
+/* Bigger click target than the visible dot. */
+.csr-blob::before {
+  content: "";
+  position: absolute;
+  inset: -6px;
+}
+.csr-blob:hover,
+.csr-blob:focus-visible {
+  transform: scale(1.5);
+  outline: none;
+}
+/* Sidebar project rows: sit on the corner of the project icon. */
+.csr-blob.csr-side {
+  top: 5px;
+  left: 20px;
+  right: auto;
+  width: 8px;
+  height: 8px;
+}
+/* Sidebar chat rows: sit just before the chat title. */
+.csr-blob.csr-side.csr-chat {
+  top: 12px;
+  left: 25px;
+  width: 7px;
+  height: 7px;
+}
+/* Chat rows in a project's list: sit at the left edge of the row. */
+.csr-blob.csr-row {
+  top: calc(50% - 4px);
+  left: -2px;
+  right: auto;
+  width: 8px;
+  height: 8px;
+}
+.csr-blob[data-state="pending"] {
+  background: #f59e0b;
+  box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.3);
+}
+.csr-blob[data-state="clear"] {
+  background: #22c55e;
+  box-shadow: 0 0 0 2px rgba(34, 197, 94, 0.3);
+}
+.csr-blob[data-state="loading"],
+.csr-top[data-state="loading"] .csr-top-dot {
+  animation: csr-pulse 0.9s ease-in-out infinite;
+}
+@keyframes csr-pulse {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+/* The blob at the top of every page. */
+.csr-top {
+  position: fixed;
+  top: 6px;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 18px 9px 13px;
+  border: 0;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #7c6cf5, #b06cf5);
+  color: #fff;
+  font: 600 13.5px/1 system-ui, -apple-system, "Segoe UI", sans-serif;
+  white-space: nowrap;
+  cursor: pointer;
+  z-index: 2147483000;
+  box-shadow: 0 0 0 4px rgba(139, 124, 246, 0.25), 0 6px 18px rgba(124, 108, 245, 0.45);
+  animation: csr-glow 2.4s ease-in-out infinite;
+  transition: transform 0.12s ease;
+}
+.csr-top:hover,
+.csr-top:focus-visible {
+  transform: translateX(-50%) scale(1.06);
+  outline: none;
+}
+.csr-top-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 8px #fff;
+}
+.csr-top[data-state="pending"] {
+  background: linear-gradient(135deg, #f59e0b, #ea580c);
+  box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.28), 0 6px 18px rgba(234, 88, 12, 0.45);
+}
+.csr-top[data-state="clear"] {
+  background: linear-gradient(135deg, #22c55e, #0d9488);
+  box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.25), 0 6px 18px rgba(13, 148, 136, 0.4);
+  animation: none;
+}
+@keyframes csr-glow {
+  50% {
+    filter: brightness(1.18);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .csr-top,
+  .csr-blob {
+    animation: none !important;
+    transition: none;
+  }
+}

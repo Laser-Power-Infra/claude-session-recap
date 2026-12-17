@@ -81,14 +81,51 @@ second, separate skill: [`claude-ai/recap-last-chat`](claude-ai/recap-last-chat/
 It does the same job using claude.ai's own past-chat search.
 
 1. Download [`claude-ai/recap-last-chat.zip`](claude-ai/recap-last-chat.zip).
-2. In claude.ai open **Settings > Capabilities**. Turn on **Code execution and
-   file creation** (skills need it) and **Search and reference chats**.
-3. Under **Skills**, choose **Upload skill** and pick the zip.
+2. In claude.ai open **Settings**. Under **Capabilities** turn on **Create and
+   edit files** (skills need it). Under **Your Claude > Memory** turn on
+   **Search and reference chats**.
+3. Under **Settings > Plugins**, add a skill and pick the zip.
 4. In any chat or project, ask "recap my last chat" or "what is pending from
    last time?".
 
 Inside a project it recaps that project's last chat. Past-chat search is only
 on paid plans.
+
+## Recap dots on claude.ai projects (Chrome extension)
+
+The skill above needs you to ask. The extension in
+[`chrome-extension/`](chrome-extension) needs no typing: it puts a small dot on
+every project, threads project and chat in claude.ai's sidebar, on the Projects
+page and in each project's chat list, and a **Recap** blob at the top of every
+page. The blob recaps the page you are on (a project, a chat, a threads
+project), or your latest chat when you are anywhere else. Click one and a panel shows what the last chat was about,
+what got done, what is pending, and the next step.
+
+Dot colours: purple means not summarised yet, amber means something is pending,
+green means nothing is pending.
+
+Install:
+
+1. Open `chrome://extensions` and turn on **Developer mode**.
+2. Choose **Load unpacked** and pick the `chrome-extension` folder.
+3. Open the extension's **Details > Extension options**, paste a Claude API key
+   from [platform.claude.com](https://platform.claude.com), and save.
+4. Reload claude.ai.
+
+What to know:
+
+- It reads the project's latest chat through claude.ai's internal endpoints.
+  These are undocumented, so a claude.ai update can break the extension.
+- The chat text is sent to the Claude API with your key to be summarised. That
+  is billed to your API account, separately from your claude.ai plan. The model
+  is Claude Opus 5.5 unless you pick a cheaper one in the options.
+- A recap is saved in the browser and reused until the chat changes, so
+  reopening it is free. The ↻ button summarises again.
+- Very long chats are trimmed: the start and the most recent part are kept, and
+  the panel says how many messages were left out.
+- The API key is stored unencrypted in this browser profile's extension storage
+  and is sent only to `api.anthropic.com`.
+- It works in Chrome on a computer only, not in the mobile or desktop apps.
 
 ## Requirements and limits
 

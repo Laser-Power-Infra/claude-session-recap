@@ -1,0 +1,18 @@
+{
+  "manifest_version": 3,
+  "name": "Claude project recap",
+  "version": "0.2.0",
+  "description": "Recap dots on claude.ai projects, chats and threads, plus a recap blob on every page: summary, pending items, next step.",
+  "permissions": ["storage"],
+  "host_permissions": ["https://api.anthropic.com/*"],
+  "background": { "service_worker": "background.js" },
+  "options_page": "options.html",
+  "content_scripts": [
+    {
+      "matches": ["https://claude.ai/*"],
+      "js": ["content.js"],
+      "css": ["content.css"],
+      "run_at": "document_idle"
+    }
+  ]
+}
