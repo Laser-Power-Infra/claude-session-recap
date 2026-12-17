@@ -1,0 +1,13 @@
+{
+  "name": "laser-power-infra",
+  "owner": {
+    "name": "Laser Power & Infra"
+  },
+  "plugins": [
+    {
+      "name": "session-recap",
+      "source": "./",
+      "description": "Summarises your last Claude Code conversation in a project and highlights anything that was left pending."
+    }
+  ]
+}

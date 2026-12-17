@@ -1,0 +1,12 @@
+{
+  "name": "session-recap",
+  "version": "1.0.0",
+  "description": "Summarises your last Claude Code conversation in a project and highlights anything that was left pending.",
+  "author": {
+    "name": "Laser Power & Infra"
+  },
+  "homepage": "https://github.com/Laser-Power-Infra/claude-session-recap",
+  "repository": "https://github.com/Laser-Power-Infra/claude-session-recap",
+  "license": "MIT",
+  "keywords": ["recap", "summary", "history", "pending", "handoff"]
+}
